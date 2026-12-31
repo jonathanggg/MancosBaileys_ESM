@@ -732,6 +732,22 @@ sock.sendMessage(jid, {
 
 > 💡 Lenguajes soportados: `css`, `html`, `javascript`, `typescript`, `python`, `golang`, `rust`, `c`, `c#`, `c++`, `bash`, `bat`, `powershell`.
 
+> También puedes usar estos bloques en `richResponse[]`, o directamente en `sendMessage`:
+
+```javascript
+sock.sendMessage(jid, {
+   richResponse: [
+      { inlineImage: 'https://.../foto.jpg', imageText: 'Texto de la imagen' },
+      { inlineVideo: 'https://.../video.mp4' }, // --- o { url, duration, thumbnail }
+      { text: 'La fórmula es:', latex: [{ latexExpression: 'E = mc^2', url: 'https://.../formula.png', width: 100, height: 100 }] },
+      { items: [{ reelItem: { title: 'Reel', profileIconUrl: 'https://...', thumbnailUrl: 'https://...', videoUrl: 'https://...' } }] },
+      { posts: [{ title: 'Post', username: 'usuario', profile: 'https://...', thumbnail: 'https://...', caption: 'Texto', likes: 10, url: 'https://...' }] },
+      { products: [{ title: 'Producto', brand: 'Marca', price: '$4', salePrice: '$2', image: 'https://...', url: 'https://...' }] },
+      { suggested: ['Opción 1', 'Opción 2'] }
+   ]
+})
+```
+
 #### 🧾 Mensaje con bloque de código
 
 > [!NOTE]
